@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cloud9 StratOS — Pro League of Legends Bo5 Fearless Draft Simulator, Live Win-Rate / Offense / Defense Telemetry & 5v5 Teamfight Combat Simulator." />
+  <title>Cloud9 StratOS · Pro Esports Fearless Draft &amp; Combat Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="platform.css?v=44" />
+  <link rel="stylesheet" href="riot-ux.css?v=51" />
+</head>
+<body>
+  <!-- TOP LIVE ESPORTS TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-left">
+      <span class="ticker-live"><span class="ticker-dot"></span><span data-i18n="tickerLive">LIVE · CLOUD9 × JETBRAINS HACKATHON 2026</span></span>
+      <span class="ticker-sep">|</span>
+      <span data-i18n="tickerPatch">PATCH 16.23.1 · FEARLESS Bo5 ENGINE</span>
+    </div>
+    <div class="ticker-right">
+      <span class="ticker-ping">● EDGE 12ms</span>
+      <a class="app-switch-link" href="https://chrisakiet-boop.github.io/c9-sky-pulse-arena/" target="_blank" rel="noopener" data-i18n="switchApp">🚀 Switch to Sky Pulse Arena</a>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- ESPORTS BROADCAST TOP BAR -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon cyber-logo" aria-label="Cloud9 StratOS Esports Crest">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="c9Blade" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7EE3FF"/>
+                <stop offset="50%" stop-color="#00C8FF"/>
+                <stop offset="100%" stop-color="#F5B942"/>
+              </linearGradient>
+            </defs>
+            <!-- Angular Esports Shield Crest -->
+            <path d="M32 3L56 13V34L32 61L8 34V13L32 3Z" fill="rgba(5,16,36,0.92)" stroke="url(#c9Blade)" stroke-width="2.6"/>
+            <!-- Sharp Cyber Gaming Wings -->
+            <path d="M12 18L28 28L20 34L14 26L12 18Z" fill="#00C8FF"/>
+            <path d="M52 18L36 28L44 34L50 26L52 18Z" fill="#00C8FF"/>
+            <!-- Center Hextech Sword & Core -->
+            <path d="M32 10L37 28L32 51L27 28L32 10Z" fill="url(#c9Blade)"/>
+            <polygon points="32,22 39,29 32,36 25,29" fill="#FFFFFF" stroke="#050A14" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CLOUD9 STRATOS <span class="badge-pro">FEARLESS Bo5</span></div>
+          <div class="brand-sub" data-i18n="brandSub">Pro LoL Fearless Draft · Win Probability · Live 5v5 Combat Sim</div>
+        </div>
+      </div>
+
+      <div class="game-tabs" role="tablist">
+        <button class="g-tab active" data-game="1" type="button">G1</button>
+        <button class="g-tab" data-game="2" type="button">G2</button>
+        <button class="g-tab" data-game="3" type="button">G3</button>
+        <button class="g-tab" data-game="4" type="button">G4</button>
+        <button class="g-tab" data-game="5" type="button">G5</button>
+      </div>
+
+      <div class="top-actions">
+        <span class="locked-pill" id="fearless-count">0 LOCKED</span>
+        <button id="btn-swap" class="btn-outline" type="button" data-i18n="swapBtn">⇄ Swap Sides</button>
+        <button id="btn-save-draft" class="btn-outline" type="button" data-i18n="saveDraftBtn">💾 Save Draft</button>
+        <button id="btn-export" class="btn-outline" type="button" data-i18n="exportBtn">⬇ Export</button>
+        <button id="btn-reset" class="btn-outline danger" type="button" data-i18n="resetBtn">↻ Reset</button>
+
+        <div class="pro-utils">
+          <select id="lang-select" class="lang-select" aria-label="Language">
+            <option value="en">🌐 EN</option>
+            <option value="vi">🇻🇳 VI</option>
+            <option value="kr">🇰🇷 KR</option>
+            <option value="jp">🇯🇵 JP</option>
+            <option value="cn">🇨🇳 CN</option>
+          </select>
+
+          <button id="btn-notif" class="notif-btn" type="button" title="Esports Alerts">
+            🔔<span id="notif-badge" class="notif-badge">3</span>
+          </button>
+
+          <button id="btn-auth-open" class="auth-btn" type="button">👤 <span data-i18n="signInBtn">Sign In</span></button>
+
+          <div id="notif-popover" class="notif-popover" hidden>
+            <div class="notif-head">
+              <span data-i18n="notifTitle">Esports Alerts &amp; Patch Feed</span>
+              <button id="btn-notif-clear" class="notif-clear" type="button" data-i18n="notifClear">Mark all read</button>
+            </div>
+            <div class="notif-list">
+              <div class="notif-item">
+                <strong>Patch 16.23.1 Champions Synced</strong>
+                <span>Official Riot Data Dragon portraits &amp; telemetry curves loaded for 40 pro champions.</span>
+                <em>2m ago · SYSTEM</em>
+              </div>
+              <div class="notif-item">
+                <strong>5v5 Combat Engine v2.5 Active</strong>
+                <span>Supports 1× / 2× / 4× fast-forward, real-time Kill Feed, and AOE ultimate VFX.</span>
+                <em>14m ago · ENGINE</em>
+              </div>
+              <div class="notif-item">
+                <strong>JetBrains × Cloud9 Hackathon Mode</strong>
+                <span>Bo5 Fearless Lockout verified for LCS &amp; Worlds coaching workflows.</span>
+                <em>1h ago · TOURNAMENT</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CINEMATIC ESPORTS HERO BANNER -->
+    <section id="hero-banner" class="hero-banner">
+      <div id="hero-bg" class="hero-bg"></div>
+      <div class="hero-scrim"></div>
+      <button id="hero-close" class="hero-close" type="button" data-i18n="hideBanner">Hide Banner</button>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow" data-i18n="heroEyebrow">OFFICIAL PRO COACHING SUITE · PATCH 16.23.1</div>
+        <h1 class="hero-title" data-i18n="heroTitle">CLOUD9 STRATOS · <span>FEARLESS Bo5</span> COMMAND</h1>
+        <p class="hero-desc" data-i18n="heroDesc">Simulate pro League of Legends Fearless Draft series with real Riot champion portraits, live Win Probability, Offense/Defense telemetry, and a 60fps 5v5 teamfight engine.</p>
+        <div class="hero-cta-row">
+          <button id="hero-cta-combat" class="hero-btn-primary" type="button" data-i18n="heroCtaCombat">🔥 Launch 5v5 Combat Sim</button>
+          <button id="hero-cta-auto" class="hero-btn-ghost" type="button" data-i18n="heroCtaAuto">⚡ AI Pick / Ban</button>
+          <button id="hero-cta-save" class="hero-btn-ghost" type="button" data-i18n="heroCtaSave">💾 Save to Coach Profile</button>
+        </div>
+      </div>
+
+      <div class="hero-match-card">
+        <div class="hm-top">
+          <span>FEATURED SERIES · FEARLESS Bo5</span>
+          <span>● LIVE SIM</span>
+        </div>
+        <div class="hm-vs-row">
+          <div class="hm-team">
+            <div class="hm-logo c9">C9</div>
+            <strong>CLOUD9</strong>
+            <span>BLUE SIDE · LCS</span>
+          </div>
+          <div class="hm-vs">VS</div>
+          <div class="hm-team">
+            <div class="hm-logo opp">T1</div>
+            <strong>OPPONENT</strong>
+            <span>RED SIDE · LCK</span>
+          </div>
+        </div>
+        <div class="hm-metrics">
+          <div><span>CHAMPIONS</span><strong>40 PRO</strong></div>
+          <div><span>PATCH</span><strong>16.23.1</strong></div>
+          <div><span>ENGINE</span><strong>60 FPS</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE WIN PROBABILITY + ACTIVE STEP BROADCAST BAR -->
+    <section class="broadcast-bar">
+      <div class="winprob-wrap">
+        <div class="wp-labels">
+          <span class="wp-blue" id="wp-blue-label">CLOUD9 BLUE · 50% WIN</span>
+          <span class="wp-mid" id="step-label">GAME 1 · STEP 10 / 20 · BLUE PICK B2</span>
+          <span class="wp-red" id="wp-red-label">OPPONENT RED · 50% WIN</span>
+        </div>
+        <div class="wp-track">
+          <div id="wp-blue-fill" class="wp-fill-blue" style="width:50%"></div>
+          <div id="wp-red-fill" class="wp-fill-red" style="width:50%"></div>
+        </div>
+      </div>
+      <div class="step-btns">
+        <button id="btn-undo" class="btn-sm" type="button" data-i18n="undoBtn">← Undo</button>
+        <button id="btn-auto-step" class="btn-sm primary" type="button" data-i18n="autoStepBtn">⚡ AI Pick / Ban</button>
+        <button id="btn-lock-next" class="btn-sm gold" type="button" data-i18n="lockNextBtn">Lock Game &amp; Next →</button>
+      </div>
+    </section>
+
+    <!-- 3-COLUMN ESPORTS WORKSPACE -->
+    <main class="workspace">
+      <!-- BLUE SIDE -->
+      <section class="team-col blue-col">
+        <div class="team-head">
+          <h2 id="blue-team-name">BLUE · CLOUD9</h2>
+          <span class="side-tag blue">FIRST PICK</span>
+        </div>
+        <div class="bans-row" id="blue-bans"></div>
+        <div class="picks-col" id="blue-picks"></div>
+        <div class="comp-card">
+          <h3 data-i18n="compCardTitle">Offense · Defense · Power Curve</h3>
+          <div id="blue-telemetry" class="tele-bars"></div>
+        </div>
+      </section>
+
+      <!-- CENTER ARENA: DRAFT / LIVE 5V5 COMBAT / MACRO MAP -->
+      <section class="center-col">
+        <div class="mode-switch">
+          <button class="mode-btn active" data-view="draft" type="button" data-i18n="modeDraft">⚔ Fearless Draft</button>
+          <button class="mode-btn" data-view="combat" type="button" data-i18n="modeCombat">🔥 Live 5v5 Combat Sim</button>
+          <button class="mode-btn" data-view="macro" type="button" data-i18n="modeMacro">🗺 Macro Map</button>
+          <button class="mode-btn" data-view="coach" type="button"><span data-i18n="modeCoach">🎓 Training Academy</span> <span class="tab-new-dot">TRAIN</span></button>
+        </div>
+
+        <!-- VIEW 1: CHAMPION POOL & AI COACH -->
+        <div id="view-draft" class="center-panel">
+          <div class="ai-coach-strip">
+            <div class="ai-head">
+              <span class="ai-spark" data-i18n="aiCoachTitle">✦ AI COACH DRAFT ENGINE</span>
+              <span id="pool-alert" class="pool-alert">40 Champions Legal</span>
+            </div>
+            <div id="ai-recs" class="ai-recs"></div>
+          </div>
+
+          <div class="filter-row">
+            <div class="role-pills">
+              <button class="r-pill active" data-role="ALL" type="button">All</button>
+              <button class="r-pill" data-role="TOP" type="button">Top</button>
+              <button class="r-pill" data-role="JGL" type="button">Jungle</button>
+              <button class="r-pill" data-role="MID" type="button">Mid</button>
+              <button class="r-pill" data-role="BOT" type="button">Bot</button>
+              <button class="r-pill" data-role="SUP" type="button">Support</button>
+            </div>
+            <input id="champ-search" type="search" placeholder="Search champion..." data-i18n-placeholder="searchPlaceholder" />
+          </div>
+
+          <div id="champ-grid" class="champ-grid"></div>
+        </div>
+
+        <!-- VIEW 2: LIVE 5v5 COMBAT SIMULATOR WITH FAST-FORWARD -->
+        <div id="view-combat" class="center-panel" hidden>
+          <div class="combat-bar">
+            <div class="combat-controls">
+              <button id="btn-combat-play" class="btn-sm primary" type="button">⏸ Pause</button>
+              <button id="btn-combat-restart" class="btn-sm" type="button">↻ Replay Fight</button>
+              <div class="speed-group">
+                <button class="spd-btn active" data-spd="1" type="button">1×</button>
+                <button class="spd-btn" data-spd="2" type="button">2×</button>
+                <button class="spd-btn" data-spd="4" type="button">4×</button>
+              </div>
+            </div>
+            <div class="combat-clock" id="combat-clock">00:00.0</div>
+          </div>
+          <div class="combat-status-line" id="combat-status">BLUE 5/5 vs RED 5/5</div>
+          <canvas id="combat-canvas" width="760" height="440"></canvas>
+          <div class="scrubber-row">
+            <span>00:00</span>
+            <input id="combat-scrubber" type="range" min="0" max="100" value="0" disabled />
+            <span>00:28</span>
+          </div>
+          <div class="kf-box" id="kill-feed"></div>
+        </div>
+
+        <!-- VIEW 3: MACRO SCOUTING BOARD -->
+        <div id="view-macro" class="center-panel" hidden>
+          <div class="macro-toolbar">
+            <div class="macro-layers">
+              <button class="m-pill active" data-layer="lv1" type="button">Lv.1 Vision</button>
+              <button class="m-pill" data-layer="jungle" type="button">3:30 Jungle</button>
+              <button class="m-pill" data-layer="grubs" type="button">Voidgrubs vs Drag</button>
+              <button class="m-pill" data-layer="baron" type="button">20:00 Baron</button>
+            </div>
+            <button id="btn-clear-pins" class="btn-sm" type="button">Clear Pins</button>
+          </div>
+          <div class="macro-stage">
+            <svg id="rift-svg" viewBox="0 0 600 600"></svg>
+            <div class="macro-notes" id="macro-notes"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: INTERACTIVE TRAINING ACADEMY (CLICKABLE SUB-MODULES + STEP-BY-STEP DRILLS) -->
+        <div id="view-coach" class="center-panel coach-panel" hidden>
+          <div class="academy-xp-bar">
+            <div class="xp-left">
+              <strong data-i18n="coachTitle">🎓 Cloud9 Training Academy · Interactive Coaching Hub</strong>
+              <span data-i18n="coachSub">Select any module below to open step-by-step lessons, combo execution drills, and interactive quizzes.</span>
+            </div>
+            <div class="xp-meter-wrap">
+              <div class="xp-meter-top">
+                <span id="xp-rank-label">RANK: ROOKIE ANALYST</span>
+                <span id="xp-val-label">0 / 400 XP</span>
+              </div>
+              <div class="xp-track"><div id="xp-fill" class="xp-fill" style="width: 10%"></div></div>
+            </div>
+          </div>
+
+          <!-- 4 CLICKABLE TRAINING MODULES (SUB-SECTIONS) -->
+          <div id="academy-modules" class="module-cards-grid">
+            <button class="mod-card active" data-mod="draft" type="button">
+              <span class="mc-ico">🎯</span>
+              <strong>1. Draft Mastery</strong>
+              <span>First Pick, R5 Counter &amp; Fearless Bo5 Traps</span>
+              <em>3 Lessons + Live Quiz →</em>
+            </button>
+            <button class="mod-card" data-mod="synergy" type="button">
+              <span class="mc-ico">⚡</span>
+              <strong>2. Combo Lab</strong>
+              <span>Exact Skill Order &amp; 2-Champion Execution</span>
+              <em>4 Pro Combos →</em>
+            </button>
+            <button class="mod-card" data-mod="lanes" type="button">
+              <span class="mc-ico">🗺</span>
+              <strong>3. 5-Lane Drills</strong>
+              <span>Minute-by-Minute TOP/JGL/MID/BOT/SUP</span>
+              <em>Interactive Checklist →</em>
+            </button>
+            <button class="mod-card" data-mod="fight" type="button">
+              <span class="mc-ico">🔥</span>
+              <strong>4. 5v5 Positioning</strong>
+              <span>Front-to-Back, Dive &amp; Baron Setup</span>
+              <em>Practice in Live Sim →</em>
+            </button>
+          </div>
+
+          <!-- DYNAMIC EXPANDED SUB-MODULE WORKSPACE -->
+          <div id="mod-detail-stage" class="mod-detail-stage"></div>
+        </div>
+      </section>
+
+      <!-- RED SIDE -->
+      <section class="team-col red-col">
+        <div class="team-head">
+          <h2 id="red-team-name">RED · OPPONENT</h2>
+          <span class="side-tag red">COUNTER R5</span>
+        </div>
+        <div class="bans-row" id="red-bans"></div>
+        <div class="picks-col" id="red-picks"></div>
+        <div class="comp-card">
+          <h3 data-i18n="compCardTitle">Offense · Defense · Power Curve</h3>
+          <div id="red-telemetry" class="tele-bars"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PRO ESPORTS FOOTER -->
+    <footer class="pro-footer">
+      <div data-i18n="footerCopy">Cloud9 StratOS · Built with JetBrains WebStorm &amp; Riot Data Dragon 16.23.1</div>
+      <div class="pf-links">
+        <button id="footer-jb-btn" type="button">⚡ JetBrains AI Workflow</button>
+        <a href="https://chrisakiet-boop.github.io/c9-sky-pulse-arena/" target="_blank" rel="noopener">🚀 Sky Pulse Arena</a>
+        <span>● All Systems Operational</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRO AUTH MODAL -->
+  <div id="auth-modal" class="pro-modal-backdrop" hidden>
+    <div class="pro-modal" role="dialog" aria-modal="true">
+      <div class="pm-head">
+        <h3 data-i18n="authTitle">Cloud9 StratOS Pro Account</h3>
+        <button id="pm-close" class="pm-close" type="button">✕</button>
+      </div>
+      <div class="pm-tabs">
+        <button class="pm-tab active" type="button" data-i18n="tabSignIn">Sign In</button>
+        <button class="pm-tab" type="button" data-i18n="tabSignUp">Create Account</button>
+      </div>
+      <div class="sso-grid">
+        <button class="sso-btn" data-sso="Riot ID" type="button">🎮 Riot ID</button>
+        <button class="sso-btn" data-sso="JetBrains" type="button">⚡ JetBrains</button>
+        <button class="sso-btn" data-sso="Google" type="button">🌐 Google</button>
+      </div>
+      <div class="pm-divider">or continue with coach credentials</div>
+      <form id="pm-form" class="pm-form">
+        <div class="pm-field">
+          <label for="auth-name">Coach Gamertag / Riot ID</label>
+          <input id="auth-name" type="text" value="C9_CHRIS" required />
+        </div>
+        <div class="pm-field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" value="chris@cloud9-stratos.gg" required />
+        </div>
+        <div class="pm-field">
+          <label for="auth-role">Team Role</label>
+          <select id="auth-role">
+            <option value="Head Coach">Head Coach</option>
+            <option value="Draft Analyst">Draft Analyst</option>
+            <option value="Pro Player">Pro Player</option>
+            <option value="Esports Fan">Esports Fan</option>
+          </select>
+        </div>
+        <button class="pm-submit" type="submit" data-i18n="submitSignIn">Enter Pro Studio →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- COACH PROFILE & SAVED DRAFTS DRAWER -->
+  <div id="profile-drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="profile-drawer">
+      <div class="pm-head">
+        <h3>Coach Profile &amp; Cloud Sync</h3>
+        <button id="pd-close" class="pm-close" type="button">✕</button>
+      </div>
+      <div class="pd-card">
+        <div id="pd-avatar" class="pd-avatar-lg">C9</div>
+        <div class="pd-meta">
+          <h4 id="pd-name">C9_CHRIS</h4>
+          <p id="pd-role">Head Coach · Riot ID · VERIFIED</p>
+        </div>
+      </div>
+      <div class="pd-stats">
+        <div class="pd-stat"><span>SAVED DRAFTS</span><strong id="pd-stat-drafts">0</strong></div>
+        <div class="pd-stat"><span>TIER</span><strong>CHALLENGER</strong></div>
+        <div class="pd-stat"><span>REGION</span><strong>VN / LCS</strong></div>
+      </div>
+      <div class="pd-section-title">Saved Bo5 Draft Snapshots</div>
+      <div id="pd-saved-list" class="saved-list"></div>
+      <button id="pd-logout" class="pd-logout" type="button">Sign Out</button>
+    </aside>
+  </div>
+
+  <div id="pro-toast" class="pro-toast" hidden></div>
+
+  <script type="module" src="app.js?v=48"></script>
+  <script type="module" src="platform.js?v=48"></script>
+</body>
+</html>
