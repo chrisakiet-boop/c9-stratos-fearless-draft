@@ -317,21 +317,24 @@ function renderAll() {
   window.dispatchEvent(new CustomEvent("stratos:updated", { detail: { blueSt, redSt, blueWin, activeGame: state.activeGame } }));
 }
 
-// Listeners
+// Listeners + URL Hash Deep-Linking (#draft, #combat, #macro, #coach)
+const VALID_VIEWS = new Set(["draft", "combat", "macro", "coach"]);
+function setCenterView(v, updateHash = true) {
+  if (!VALID_VIEWS.has(v)) v = "draft";
+  document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+  document.getElementById("view-draft").hidden = v !== "draft";
+  document.getElementById("view-combat").hidden = v !== "combat";
+  document.getElementById("view-macro").hidden = v !== "macro";
+  const coachEl = document.getElementById("view-coach");
+  if (coachEl) coachEl.hidden = v !== "coach";
+  if (updateHash && location.hash !== `#${v}`) history.replaceState(null, "", `#${v}`);
+  if (v === "combat") launchCombatFromDraft();
+}
 document.querySelectorAll(".g-tab").forEach((btn) => btn.addEventListener("click", () => { state.activeGame = Number(btn.dataset.game); renderAll(); }));
-document.querySelectorAll(".mode-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const v = btn.dataset.view;
-    document.getElementById("view-draft").hidden = v !== "draft";
-    document.getElementById("view-combat").hidden = v !== "combat";
-    document.getElementById("view-macro").hidden = v !== "macro";
-    const coachEl = document.getElementById("view-coach");
-    if (coachEl) coachEl.hidden = v !== "coach";
-    if (v === "combat") launchCombatFromDraft();
-  });
-});
+document.querySelectorAll(".mode-btn").forEach((btn) => btn.addEventListener("click", () => setCenterView(btn.dataset.view)));
+window.addEventListener("hashchange", () => { const h = location.hash.replace(/^#/, ""); if (VALID_VIEWS.has(h)) setCenterView(h, false); });
+const _initV = location.hash.replace(/^#/, "");
+if (VALID_VIEWS.has(_initV)) setTimeout(() => setCenterView(_initV, false), 50);
 document.querySelectorAll(".r-pill").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll(".r-pill").forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
